@@ -34,7 +34,7 @@ steps:
       insecure: true
 
   - name: deploy
-    image: alpine/helm:3.17.3
+    image: alpine/helm:4.3.3
     pull: true
     depends_on:
       - publish-image
