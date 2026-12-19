@@ -1,4 +1,4 @@
-FROM node:lts as server-builder
+FROM node:24 as server-builder
 
 COPY server/package.json server/package-lock.json /server/
 WORKDIR /server
@@ -9,7 +9,7 @@ COPY shared /shared
 RUN npm run build
 
 
-FROM node:lts as client-builder
+FROM node:24 as client-builder
 
 COPY client/package.json client/package-lock.json /client/
 WORKDIR /client
@@ -20,7 +20,7 @@ COPY shared /shared
 RUN npm run build
 
 
-FROM node:lts
+FROM node:24
 
 RUN apt-get update
 RUN apt-get install -y unattended-upgrades
